@@ -18,8 +18,13 @@ def completar(n):
     tareas[n - 1]["hecha"] = True
 
 
+def pendientes():
+    return sum(1 for t in tareas if not t["hecha"])
+
+
 if __name__ == "__main__":
     agregar("Comprar pan")
     agregar("Estudiar Git y GitHub")
     completar(1)
     listar()
+    print(f"Pendientes: {pendientes()}")
